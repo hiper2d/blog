@@ -9,19 +9,45 @@ const { post } = Astro.props;
 ---
 
 <li class="post-list__item">
-  <a class="post-list__link" href={postUrl(post)}>
-    <h3 class="post-list__title">
-      {post.data.title}
-      {post.data.status === 'draft' && <span class="post-list__draft-badge">Draft</span>}
-    </h3>
-    <p class="post-list__date">{formatDate(post.data.date)}</p>
-    <div class={`post-list__media ${post.data.header_image ? 'post-list__media--with-image' : ''}`}>
-      {post.data.header_image && (
-        <div class="post-list__thumb">
-          <img src={post.data.header_image} alt="" loading="lazy" />
-        </div>
+  {post.data.header_video ? (
+    <>
+      <a class="post-list__link" href={postUrl(post)}>
+        <h3 class="post-list__title">
+          {post.data.title}
+          {post.data.status === 'draft' && <span class="post-list__draft-badge">Draft</span>}
+        </h3>
+        <p class="post-list__date">{formatDate(post.data.date)}</p>
+      </a>
+      <div class="post-list__video">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${post.data.header_video}`}
+          title={post.data.title}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      {post.data.summary && (
+        <a class="post-list__link" href={postUrl(post)}>
+          <p class="post-list__summary">{post.data.summary}</p>
+        </a>
       )}
-      {post.data.summary && <p class="post-list__summary">{post.data.summary}</p>}
-    </div>
-  </a>
+    </>
+  ) : (
+    <a class="post-list__link" href={postUrl(post)}>
+      <h3 class="post-list__title">
+        {post.data.title}
+        {post.data.status === 'draft' && <span class="post-list__draft-badge">Draft</span>}
+      </h3>
+      <p class="post-list__date">{formatDate(post.data.date)}</p>
+      <div class={`post-list__media ${post.data.header_image ? 'post-list__media--with-image' : ''}`}>
+        {post.data.header_image && (
+          <div class="post-list__thumb">
+            <img src={post.data.header_image} alt="" loading="lazy" />
+          </div>
+        )}
+        {post.data.summary && <p class="post-list__summary">{post.data.summary}</p>}
+      </div>
+    </a>
+  )}
 </li>

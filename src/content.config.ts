@@ -18,6 +18,9 @@ const posts = defineCollection({
     summary: z.string().optional(),
     tags: z.array(z.string()).default([]),
     header_image: z.string().optional(),
+    // YouTube video id. Shown as a player in place of the header image
+    // (post page top + home list card); header_image stays the OG image.
+    header_video: z.string().optional(),
     canonical_url: z.string().url().optional(),
   }),
 });
