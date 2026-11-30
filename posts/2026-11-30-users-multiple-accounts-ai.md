@@ -8,13 +8,13 @@ tags: [ ai, werewolf, security, privacy, fingerprinting ]
 header_image: /images/multi-accounts/01-header-werewolf-masks.jpg
 ---
 
-In late October someone made six Google accounts: reqaccv1, reqaccv2, all the way to reqaccv6. Not subtle. When the first one hit my $5 daily limit, they opened a private window and logged in with the next one. My game caught them four times in a row. Then they switched to another network in another city, and the fifth account walked right in and played a full game on my dime. Total damage: about $20. The money is nothing. What bothered me is that it worked. And that I had no idea how to stop this.
+In late October someone made six Google accounts: reqaccv1, reqaccv2, all the way to reqaccv6. Not subtle. When the first one hit my $5 daily limit, they opened a private window and logged in with the next one. My [AI Werewolf game](https://aiwerewolf.net) caught them four times in a row. Then they switched to another network in another city, and the fifth account walked right in and played a full game on my dime. Total damage: about $20. The money is nothing. What bothered me is that it worked. And that I had no idea how to stop this.
 
 A user can fake an email, change an IP, all the browser data, wipe cookies - what can I possibly do? Well. A lot.
 
 ## That felt like I was being hacked
 
-Why would anyone do this? Because, like any other AI app, my game puts AI usage limits on free users. They have to pay to get more. Or hack me for unlimited usage.
+Why would anyone do this? Because AI isn't free. In [my previous article](/post/werewolf-real-llm-costs/) I showed what it really costs me to run the game. So, like any other AI app, my game puts AI usage limits on free users. They have to pay to get more. Or hack me for unlimited usage.
 
 I needed to build a solution that can detect duplicates and link them together. So they share the same quota and limits. And their owner sees "Nice try". Easier said than done.
 
